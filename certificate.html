@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Completion Certificate</title>
+    <style>
+        body { font-family: 'Georgia', serif; text-align: center; background: #0f172a; color: #fff; padding: 50px; }
+        .cert-box { border: 10px solid #38bdf8; padding: 40px; border-radius: 15px; background: #1e293b; max-width: 700px; margin: auto; }
+        h1 { color: #38bdf8; font-size: 36px; margin-bottom: 10px; }
+        h2 { color: #f59e0b; font-size: 28px; margin: 20px 0; }
+        p { font-size: 18px; color: #cbd5e1; line-height: 1.6; }
+        .btn-print { background: #10b981; color: white; padding: 10px 25px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 16px; }
+        @media print { .btn-print { display: none; } body { background: white; color: black; } .cert-box { border-color: #000; background: white; } }
+    </style>
+</head>
+<body>
+    <div class="cert-box">
+        <h1>CERTIFICATE OF COMPLETION</h1>
+        <p>This is to certify that</p>
+        <h2>{{ username }}</h2>
+        <p>has successfully completed the course</p>
+        <h3 style="color: #cbd5e1;">{{ course[1] }}</h3>
+        <p>on SkillRec LMS Platform.</p>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    <!-- Dynamic QR Code Verification -->
+    <div style="text-align: center; margin-top: 20px;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=http://127.0.0.1:5000/verify/{{ cert_id }}" alt="QR Code" style="border: 2px solid #38bdf8; padding: 4px; background: white; border-radius: 8px;">   
+        <p style="font-size: 12px; color: #cbd5e1; margin-top: 5px;">Scan to Verify Certificate</p>
+    </div>    
+    </div>
+</body>
+</html>

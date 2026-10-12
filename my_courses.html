@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - SkillRec</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-color: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 8%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .btn-back {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-card h3 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .course-card p {
+            color: var(--text-sub);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-start {
+            display: block;
+            text-align: center;
+            background-color: #10b981;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-start:hover {
+            background-color: #059669;
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>My Enrolled Courses</h2>
+        <a href="/" class="btn-back">← Back to Dashboard</a>
+    </div>
+
+    <div class="course-grid">
+        {% for course in courses %}
+            <div class="course-card">
+                <div>
+                    <h3>{{ course[1] }}</h3>
+                    <p>{{ course[3] }}</p>
+                </div>
+                <a href="/player/{{ course[0] }}" class="btn-start">Start Learning</a>
+                
+            </div>
+        {% else %}
+            <p>Aapne abhi tak koi course enroll nahi kiya hai.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
